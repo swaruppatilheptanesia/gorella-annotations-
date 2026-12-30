@@ -1,0 +1,68 @@
+/* Safe Area Support for Mobile - Applied Globally */
+
+/* Root CSS variables (set by App.vue) */
+:root {
+  --safe-area-top: 0px;
+  --safe-area-bottom: 0px;
+}
+
+/* Header safe area - ONLY padding, no height adjustment */
+.q-header {
+  padding-top: var(--safe-area-top);
+}
+
+/* Toolbar should NOT add extra padding - header already has it */
+.q-toolbar {
+  /* Remove the min-height and padding-top that was causing double height */
+  min-height: 50px;
+}
+
+/* All drawers (left and right sidebars) */
+.q-drawer {
+  padding-top: var(--safe-area-top);
+}
+
+/* Specific drawer positioning */
+.q-drawer--left,
+.q-drawer--right {
+  padding-top: var(--safe-area-top);
+}
+
+/* Main content area - Add top padding to account for header + safe area */
+.q-page-container {
+  padding-top: var(--safe-area-top);
+  padding-bottom: var(--safe-area-bottom);
+}
+
+/* Fix for pages to allow scrolling */
+.q-page {
+  min-height: 100vh;
+}
+
+/* Footer safe area if you have bottom navigation */
+.q-footer {
+  padding-bottom: var(--safe-area-bottom);
+}
+
+/* Floating action buttons adjustment */
+.q-page-sticky {
+  bottom: calc(16px + var(--safe-area-bottom));
+}
+
+/* Dialog and menu positioning */
+.q-dialog {
+  padding-top: var(--safe-area-top);
+  padding-bottom: var(--safe-area-bottom);
+}
+
+/* Ensure body and html take full height but allow scrolling */
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#q-app {
+  height: 100%;
+}

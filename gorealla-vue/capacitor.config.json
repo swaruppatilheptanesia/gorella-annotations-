@@ -1,0 +1,25 @@
+{
+  "appId": "com.heptanesia.gorealla",
+  "appName": "Gorealla", 
+  "webDir": "dist/spa",
+  "server": {
+    "allowNavigation": [
+      "https://*.gorealla.ai"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "StatusBar": {
+      "style": "LIGHT",
+      "backgroundColor": "#00000000",
+      "overlay": true
+    }
+  }
+}
